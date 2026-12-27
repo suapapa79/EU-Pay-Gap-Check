@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free EU Pay Transparency 2027 Deadline Checker &amp; ≥5% Gender Pay Gap Flag Calculator</title>
+<meta name="description" content="Free browser tool for Directive (EU) 2023/970: check whether EU pay-gap reporting applies to your headcount and your first deadline (7 June 2027 or 7 June 2031), and test one category of workers for the ≥5% Art 10 joint pay assessment trigger. No signup; nothing leaves your browser.">
+<meta property="og:title" content="Free EU Pay Transparency 2027 Deadline Checker &amp; ≥5% Gender Pay Gap Flag">
+<meta property="og:description" content="Headcount in, first EU pay-gap report deadline out — then a quick ≥5% gender pay gap flag for the Article 10 joint pay assessment trigger. Runs locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suapapa79.github.io/EU-Pay-Gap-Check/">
+<link rel="canonical" href="https://suapapa79.github.io/EU-Pay-Gap-Check/">
+<meta name="theme-color" content="#0a1120">
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('eupt-theme');
+    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EU Pay Transparency 2027 Deadline Checker & ≥5% Gender Pay Gap Flag",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free browser tool for Directive (EU) 2023/970: EU pay-gap reporting scope and first deadline checker (7 June 2027 / 7 June 2031) plus a quick ≥5% gender pay gap flag for the Article 10 joint pay assessment trigger."
+}
+</script>
+<style>
+/* ---------- design tokens ---------- */
+:root {
+  --bg: #f2f5fa;
+  --bg-glow: radial-gradient(1100px 460px at 50% -140px, #dfe9fb 0%, rgba(223,233,251,0) 70%);
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --ink: #0e1726;
+  --ink-2: #33415c;
+  --muted: #64708a;
+  --border: #e0e6f0;
+  --border-strong: #c8d2e2;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9f0ff;
+  --teal: #0e7490;
+  --good: #15803d;
+  --good-soft: #e8f6ec;
+  --warn: #b45309;
+  --warn-soft: #fdf1dc;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --track: #e9eef6;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .06);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a1120;
+  --bg-glow: radial-gradient(1100px 460px at 50% -140px, #16243d 0%, rgba(22,36,61,0) 70%);
+  --surface: #111a2c;
+  --surface-2: #0d1627;
+  --ink: #e8eef8;
+  --ink-2: #b9c5d9;
+  --muted: #8695ad;
+  --border: #22304a;
+  --border-strong: #33445f;
+  --accent: #7aa7ff;
+  --accent-ink: #071022;
+  --accent-soft: #17284a;
+  --teal: #3cc9d8;
+  --good: #4ade80;
+  --good-soft: #103023;
+  --warn: #fbbf24;
+  --warn-soft: #33260d;
+  --danger: #f87171;
+  --danger-soft: #3a1616;
+  --track: #1a2740;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 40px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: var(--bg-glow);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.01em; font-size: 15.5px; white-space: nowrap; }
+.brand .logo {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800;
+}
+.brand em { font-style: normal; color: var(--muted); font-weight: 600; }
+.bar-actions { display: flex; align-items: center; gap: 10px; }
+.pill {
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+}
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+/* ---------- hero ---------- */
+.hero { padding: 34px 0 14px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.hero h1 { font-size: clamp(27px, 4vw, 42px); font-weight: 800; max-width: 900px; }
+.lede { margin-top: 12px; max-width: 780px; color: var(--ink-2); font-size: 15.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 650; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px;
+}
+.chip b { color: var(--good); font-weight: 800; }
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: inline-flex; gap: 4px; padding: 4px; margin: 10px 0 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  max-width: 100%; flex-wrap: wrap;
+}
+.tab {
+  border: 0; background: transparent; color: var(--ink-2);
+  padding: 9px 18px; border-radius: 999px; font-weight: 650; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow); padding: 20px;
+}
+.block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 16px;
+}
+.block-title { font-size: 14px; font-weight: 750; letter-spacing: -0.005em; margin-bottom: 12px; }
+.results { min-width: 0; }
+
+/* ---------- inputs ---------- */
+.form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.form-head h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 750; }
+.link-btn { border: 0; background: none; color: var(--accent); font-size: 12.5px; font-weight: 650; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.link-btn:hover { text-decoration: underline; }
+.group + .group { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.group-title { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 750; margin-bottom: 10px; }
+.field { display: grid; gap: 5px; margin-bottom: 11px; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.field .unit { font-size: 11.5px; color: var(--muted); font-weight: 550; white-space: nowrap; }
+input[type="number"], input[type="text"], select {
+  width: 100%; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink);
+  font: inherit; font-size: 14.5px; font-variant-numeric: tabular-nums;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+input[type="number"]:hover, input[type="text"]:hover, select:hover { border-color: var(--accent); }
+input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-row .field { margin-bottom: 11px; }
+.hint { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.side-note {
+  margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 11.5px; color: var(--muted); line-height: 1.5;
+}
+
+/* ---------- KPI cards ---------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 13px 15px; min-width: 0;
+}
+.kpi.primary { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: linear-gradient(160deg, var(--accent-soft), var(--surface-2) 75%); }
+.k-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 750; }
+.k-val { font-size: 23px; font-weight: 780; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: anywhere; }
+.kpi.primary .k-val { font-size: 29px; color: var(--accent); }
+.k-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.kpi.primary[data-tone="hold"] .k-val { color: var(--warn); }
+.kpi.primary[data-tone="ok"] .k-val { color: var(--good); }
+.kpi.primary[data-tone="out"] .k-val { color: var(--muted); }
+.kpi.primary[data-tone="trigger"] { border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); background: linear-gradient(160deg, var(--danger-soft), var(--surface-2) 75%); }
+.kpi.primary[data-tone="trigger"] .k-val { color: var(--danger); }
+.kpi.primary[data-tone="justified"] .k-val { color: var(--teal); }
+.notice {
+  display: none; margin-top: 11px; padding: 9px 12px; border-radius: 10px;
+  background: var(--warn-soft); color: var(--warn); font-size: 12.5px; font-weight: 650; line-height: 1.5;
+}
+.notice.show { display: block; }
+.mathline {
+  margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--border);
+  font-size: 12px; color: var(--muted); line-height: 1.7;
+}
+.mathline b { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- detail rows ---------- */
+.details { margin: 0; display: grid; gap: 0; }
+.detail-row {
+  display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.detail-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.detail-row dt { color: var(--muted); font-weight: 650; }
+.detail-row dd { margin: 0; color: var(--ink-2); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- key dates ---------- */
+.keydates { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kd-row {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
+  padding: 9px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.kd-date { font-weight: 780; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kd-text { color: var(--ink-2); line-height: 1.45; }
+.kd-rel { font-size: 11.5px; font-weight: 750; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---------- verdict badge ---------- */
+.verdict {
+  border-radius: 14px; padding: 16px 18px; border: 1px solid var(--border);
+  border-left: 6px solid var(--muted); background: var(--surface-2);
+}
+.verdict-title { font-size: clamp(19px, 2.5vw, 25px); font-weight: 820; letter-spacing: -0.02em; }
+.verdict-note { margin-top: 7px; font-size: 13px; color: var(--ink-2); line-height: 1.55; max-width: 760px; }
+.verdict.trigger { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); border-left-color: var(--danger); }
+.verdict.trigger .verdict-title { color: var(--danger); }
+.verdict.ok { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 40%, var(--border)); border-left-color: var(--good); }
+.verdict.ok .verdict-title { color: var(--good); }
+.verdict.justified { background: var(--accent-soft); border-left-color: var(--teal); }
+.verdict.justified .verdict-title { color: var(--teal); }
+.verdict.hold { background: var(--warn-soft); border-left-color: var(--warn); }
+.verdict.hold .verdict-title { color: var(--warn); }
+
+/* ---------- gap meter ---------- */
+.meter { margin-top: 4px; }
+.meter-track {
+  position: relative; height: 16px; border-radius: 8px; background: var(--track); overflow: hidden;
+}
+.meter-fill { height: 100%; width: 0%; border-radius: 8px 0 0 8px; background: var(--accent); transition: width .15s ease; }
+.meter.trigger .meter-fill { background: var(--danger); }
+.meter.ok .meter-fill { background: var(--good); }
+.meter.justified .meter-fill { background: var(--teal); }
+.meter.hold .meter-fill { background: var(--warn); }
+.meter-mark {
+  position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px;
+  background: var(--ink); opacity: .75; z-index: 2;
+}
+.meter-scale {
+  display: flex; justify-content: space-between; margin-top: 5px;
+  font-size: 11px; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.meter-hint { margin-top: 6px; }
+
+/* ---------- next steps ---------- */
+.steps { display: none; }
+.steps.show { display: block; }
+.steps ol { margin: 0; padding-left: 19px; display: grid; gap: 7px; }
+.steps li { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.steps li b { color: var(--ink); }
+
+/* ---------- CTA ---------- */
+.cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.cta > div:first-child { flex: 1 1 320px; min-width: 0; }
+.cta h3 { font-size: 16px; font-weight: 780; margin-bottom: 4px; }
+.cta p { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 640px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
+  border: 1px solid transparent; transition: transform .08s ease, filter .12s ease;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
+.disclaimer { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 2px 0 6px; }
+.disclaimer strong { color: var(--ink-2); }
+
+/* ---------- how the math works ---------- */
+.how { margin-top: 8px; }
+.how > h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.how > p.sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.how-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; }
+.how-item h3 { font-size: 14px; font-weight: 780; margin-bottom: 7px; }
+.how-item p, .how-item li { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.how-item ul { margin: 0; padding-left: 17px; display: grid; gap: 4px; }
+.how-item p + p { margin-top: 6px; }
+.how-item a { font-weight: 650; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 10px; }
+.faq details {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px;
+}
+.faq summary { font-size: 13.5px; font-weight: 750; cursor: pointer; color: var(--ink); }
+.faq details p { margin-top: 7px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+
+/* ---------- footer ---------- */
+.foot {
+  margin: 26px 0 44px; padding-top: 18px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+  font-size: 12.5px; color: var(--muted); line-height: 1.6;
+}
+.foot .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot a { font-weight: 650; }
+.disclosure {
+  margin: 14px 0 0; padding: 12px 15px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.disclosure strong { color: var(--ink-2); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px; }
+  .hero { padding-top: 24px; }
+  .pill { display: none; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .kpi.primary .k-val { font-size: 25px; }
+  .tab { padding: 8px 13px; font-size: 12.5px; }
+  .card, .block { padding: 16px; }
+  .detail-row { grid-template-columns: 1fr; gap: 2px; }
+  .kd-row { grid-template-columns: 1fr auto; }
+  .kd-text { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar-inner">
+    <div class="brand"><span class="logo" aria-hidden="true">EU</span><span>Pay Transparency <em>2027</em></span></div>
+    <div class="bar-actions">
+      <span class="pill">Free · No signup · Runs in your browser</span>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme">☾ <span id="themeLabel">Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Free EU pay-transparency mini-tool · Directive (EU) 2023/970</p>
+    <h1>Is your first EU pay-gap report due in 2027 — and does any category cross the 5% trigger?</h1>
+    <p class="lede"><strong>Tab 1</strong> checks whether Directive (EU) 2023/970 pay reporting applies to your headcount and prints the first deadline: 7 June 2027 or 7 June 2031. <strong>Tab 2</strong> takes average pay for men and women in one category of workers and flags a ≥5% difference that needs a joint pay assessment. Everything runs locally in your browser; nothing you type is sent anywhere.</p>
+    <div class="chips">
+      <span class="chip"><b>●</b> 100% local — nothing leaves your browser</span>
+      <span class="chip">No signup · no cookies · no trackers</span>
+      <span class="chip">Directive text checked on EUR-Lex · 26 Dec 2026</span>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Calculator tabs">
+    <button id="tabBtn1" class="tab" role="tab" aria-selected="true" aria-controls="panel1" tabindex="0" type="button">1 · Scope &amp; Reporting Deadline</button>
+    <button id="tabBtn2" class="tab" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1" type="button">2 · ≥5% Gender Pay Gap Flag</button>
+  </div>
+
+  <!-- ============ TAB 1 ============ -->
+  <section id="panel1" class="panel" role="tabpanel" aria-labelledby="tabBtn1">
+    <div class="layout">
+      <form id="scForm" class="card inputs" autocomplete="off" onsubmit="return false">
+        <div class="form-head">
+          <h2>Scope inputs</h2>
+          <button id="scReset" class="link-btn" type="button">Reset example</button>
+        </div>
+
+        <div class="group">
+          <div class="group-title">1 · EU / EEA presence</div>
+          <div class="field">
+            <label for="scEu">Do you employ workers in the EU / EEA?</label>
+            <select id="scEu">
+              <option value="Yes" selected>Yes — I employ workers in the EU / EEA</option>
+              <option value="No">No — no EU / EEA workers</option>
+              <option value="Unknown">Not sure / Unknown</option>
+            </select>
+          </div>
+          <p class="hint">The Directive applies to public and private sector employers (Art 2(1)). A blank or “Unknown” answer shows HOLD — never “not required”.</p>
+        </div>
+
+        <div class="group">
+          <div class="group-title">2 · Number of workers</div>
+          <div class="field">
+            <label for="scHeadcount">Headcount <span class="unit">workers</span></label>
+            <input id="scHeadcount" type="number" inputmode="numeric" min="0" step="1" value="200">
+          </div>
+          <p class="hint">Workers in the entity for the reference year — 2026 for a 7 June 2027 report, 2030 for a 7 June 2031 report. National counting rules can differ.</p>
+        </div>
+
+        <div class="group">
+          <div class="group-title">3 · Headcount band override (optional)</div>
+          <div class="field">
+            <label for="scBand">Use a band instead of the headcount</label>
+            <select id="scBand">
+              <option value="auto" selected>(auto from headcount)</option>
+              <option value="250+">250 or more — Art 9(2)</option>
+              <option value="150-249">150–249 — Art 9(3)</option>
+              <option value="100-149">100–149 — Art 9(4)</option>
+              <option value="&lt;100">Fewer than 100 — Art 9(5)</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </div>
+          <p class="hint">Use a band if national law counts workers differently, or the count is not settled yet.</p>
+        </div>
+
+        <p class="side-note">Nothing is stored or sent. Clear the headcount or pick “Unknown” to see the HOLD state — this tool never treats a missing answer as compliant.</p>
+      </form>
+
+      <div class="results">
+        <div class="block">
+          <div class="kpi-grid">
+            <div class="kpi primary" id="deadlineKpi" data-tone="in">
+              <div class="k-label">First pay-gap report due</div>
+              <div class="k-val" id="outDeadline">7 June 2027</div>
+              <div class="k-note" id="outDeadlineNote">Art 9(3) · first report</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Headcount tier</div>
+              <div class="k-val" id="outTier">150–249 workers</div>
+              <div class="k-note" id="outTierNote">headcount band</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Next report after that</div>
+              <div class="k-val" id="outNextReport">7 June 2030</div>
+              <div class="k-note" id="outNextReportNote">then every 3 years</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Deadline status</div>
+              <div class="k-val" id="outStatus">Due in 162 days</div>
+              <div class="k-note" id="outStatusNote">from 27 December 2026</div>
+            </div>
+          </div>
+          <div class="notice" id="scNotice" role="status"></div>
+        </div>
+
+        <div class="block">
+          <h2 class="block-title">What the Directive requires at this headcount</h2>
+          <dl class="details">
+            <div class="detail-row"><dt>Reporting obligation</dt><dd id="outObligation">REQUIRED — Art 9(3) pay reporting</dd></div>
+            <div class="detail-row"><dt>Reference year for the first report</dt><dd id="outReferenceYear">2026</dd></div>
+            <div class="detail-row"><dt>Reporting cadence</dt><dd id="outCadence">Every 3 years</dd></div>
+            <div class="detail-row"><dt>Art 10 joint pay assessment exposure</dt><dd id="outArt10">Exposure — a ≥5% gap in average pay in any category triggers a joint pay assessment (Art 10(1)); remedy within 6 months of submitting the report</dd></div>
+            <div class="detail-row"><dt>Art 11 support</dt><dd id="outArt11">Available — technical assistance and training (Art 11)</dd></div>
+          </dl>
+        </div>
+
+        <div class="block">
+          <h2 class="block-title">Key dates</h2>
+          <ol class="keydates">
+            <li class="kd-row">
+              <span class="kd-date">7 June 2026</span>
+              <span class="kd-text">Transposition deadline — Member States must have put the Directive into national law (Art 34(1)).</span>
+              <span class="kd-rel" id="kd2026">Passed</span>
+            </li>
+            <li class="kd-row">
+              <span class="kd-date">7 June 2027</span>
+              <span class="kd-text">First pay-gap report for employers with 250 or more and 150–249 workers (Art 9(2), Art 9(3)).</span>
+              <span class="kd-rel" id="kd2027">In 162 days</span>
+            </li>
+            <li class="kd-row">
+              <span class="kd-date">7 June 2031</span>
+              <span class="kd-text">First pay-gap report for employers with 100–149 workers (Art 9(4)).</span>
+              <span class="kd-rel" id="kd2031">In 1,623 days</span>
+            </li>
+            <li class="kd-row">
+              <span class="kd-date">7 June 2033</span>
+              <span class="kd-text">Commission review of the thresholds and the 5% trigger (Art 35(2)).</span>
+              <span class="kd-rel" id="kd2033">In 2,354 days</span>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="cta" aria-label="Toolkit offer">
+          <div>
+            <h3>Need the full calculation, not just a deadline?</h3>
+            <p>The <strong>EU Pay Transparency Directive (EU) 2023/970 Toolkit</strong> is a 6-tab, macro-free Excel workbook plus a 5-page guide: scope &amp; deadline, a 54-point readiness gap check, all seven Art 9 metrics on up to 120 anonymised rows (mean / median gap, variable pay, quartiles, category gaps), the Art 10 trigger with justification and a 6-month remedy clock, and 58 verbatim Official Journal quotations.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://suapapa.gumroad.com/l/eu-pay-transparency-2023-970-toolkit" target="_blank" rel="noopener noreferrer">Get the $29 Toolkit →</a>
+            <a class="btn ghost" href="https://suapapa.gumroad.com/l/eu-pay-transparency-2027-free-snapshot" target="_blank" rel="noopener noreferrer">Free 2-page sample ($0+)</a>
+          </div>
+        </aside>
+
+        <p class="disclaimer"><strong>Not legal advice.</strong> This page interprets Directive (EU) 2023/970 as published in the Official Journal (OJ L 132, 17.5.2023, p. 21–44). National transposing laws may differ on thresholds, worker counting, penalties and deadlines — check your Member State's rules and consult qualified counsel before filing. <strong>AI disclosure:</strong> built with AI assistance (RYUCO); article references were verified against the EUR-Lex text on 26 December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section id="panel2" class="panel" role="tabpanel" aria-labelledby="tabBtn2" hidden>
+    <div class="layout">
+      <form id="cdForm" class="card inputs" autocomplete="off" onsubmit="return false">
+        <div class="form-head">
+          <h2>Category inputs</h2>
+          <button id="cdReset" class="link-btn" type="button">Reset example</button>
+        </div>
+
+        <div class="group">
+          <div class="group-title">1 · Category of workers</div>
+          <div class="field">
+            <label for="cdCategory">Category label <span class="unit">optional</span></label>
+            <input id="cdCategory" type="text" maxlength="60" value="Example — Engineering">
+          </div>
+          <p class="hint">Workers doing the same work or work of equal value, grouped non-arbitrarily (Art 3(1)(h), Art 4(4)). The Art 10 test runs per category of workers.</p>
+        </div>
+
+        <div class="group">
+          <div class="group-title">2 · Average annual pay in this category</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cdMale">Men <span class="unit">avg / worker</span></label>
+              <input id="cdMale" type="number" inputmode="decimal" min="0" step="100" value="60000">
+            </div>
+            <div class="field">
+              <label for="cdFemale">Women <span class="unit">avg / worker</span></label>
+              <input id="cdFemale" type="number" inputmode="decimal" min="0" step="100" value="51000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cdCurrency">Currency <span class="unit">display only</span></label>
+            <select id="cdCurrency">
+              <option value="EUR" selected>EUR €</option>
+              <option value="USD">USD $</option>
+              <option value="GBP">GBP £</option>
+              <option value="CHF">CHF</option>
+              <option value="SEK">SEK</option>
+              <option value="PLN">PLN</option>
+              <option value="DKK">DKK</option>
+              <option value="NOK">NOK</option>
+              <option value="CZK">CZK</option>
+            </select>
+          </div>
+          <p class="hint">Average total pay level per worker — basic wage plus complementary or variable components (Art 3(1)(a)). Use the mean for the Art 10 test.</p>
+        </div>
+
+        <div class="group">
+          <div class="group-title">3 · Justified difference (optional)</div>
+          <div class="field">
+            <label for="cdExplained">Explained by objective, gender-neutral criteria <span class="unit">% of male avg</span></label>
+            <input id="cdExplained" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0">
+          </div>
+          <p class="hint">The part of the gap you can justify under Art 10(1)(b), in percentage points of the male average. Leave 0 if nothing is justified yet.</p>
+        </div>
+
+        <p class="side-note">The Art 10(1)(a) test compares the average pay level of female and male workers in any category of workers. Blank or invalid figures show HOLD — never “below 5%”.</p>
+      </form>
+
+      <div class="results">
+        <div class="block">
+          <div class="kpi-grid">
+            <div class="kpi primary" id="gapKpi" data-tone="trigger">
+              <div class="k-label">Unexplained pay gap</div>
+              <div class="k-val" id="outUnexplained">15.00%</div>
+              <div class="k-note" id="outUnexplainedNote">of male average pay</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Raw gap</div>
+              <div class="k-val" id="outRawGap">15.00%</div>
+              <div class="k-note" id="outRawGapNote">€60,000 men vs €51,000 women</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Justified difference</div>
+              <div class="k-val" id="outExplained">0.00%</div>
+              <div class="k-note" id="outExplainedNote">justified on objective criteria</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Art 10 status</div>
+              <div class="k-val" id="outGapStatus">TRIGGERED</div>
+              <div class="k-note" id="outGapStatusNote">Art 10(1) threshold: 5.00%</div>
+            </div>
+          </div>
+          <div class="notice" id="cdNotice" role="status"></div>
+        </div>
+
+        <div class="block">
+          <h2 class="block-title">≥5% flag — <span id="outCategory">Example — Engineering</span></h2>
+          <div class="verdict trigger" id="gapBadge" role="status" aria-live="polite">
+            <div class="verdict-title" id="outVerdict">≥5% Joint Pay Assessment Triggered</div>
+            <p class="verdict-note" id="outVerdictNote">A difference of at least 5% in average pay in this category is not justified on objective, gender-neutral criteria. Art 10(1) requires a joint pay assessment with the workers’ representatives — and the unjustified gap must be remedied within six months of submitting the pay report (Art 10(1)(c)).</p>
+          </div>
+          <div class="meter trigger" id="gapMeter" role="img" aria-label="Unexplained pay gap 15.00% against a 5% threshold; raw gap 15.00%">
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill" style="width:100%"></div>
+              <div class="meter-mark" id="meterMark" style="left:33.33%" title="5% trigger"></div>
+            </div>
+            <div class="meter-scale"><span>0%</span><span id="meterMax">15%</span></div>
+            <p class="hint meter-hint">Bar = unexplained gap · dark marker at 5% = the Art 10(1)(a) trigger threshold.</p>
+          </div>
+          <p class="mathline" id="outFormula">(€60,000 − €51,000) ÷ €60,000 × 100 = 15.00% raw → minus 0.00% justified → 15.00% unexplained</p>
+        </div>
+
+        <div class="block steps show" id="stepsBox">
+          <h2 class="block-title">If the trigger applies — what Art 10 expects next</h2>
+          <ol>
+            <li><b>Joint pay assessment with the workers’ representatives.</b> Analyse the proportion of women and men in each category, the pay components, and the measures to close unjustified differences (Art 10(2)).</li>
+            <li><b>Remedy the unjustified difference within six months of submitting the pay reporting</b> (Art 10(1)(c)), implementing the measures in close cooperation with the workers’ representatives (Art 10(4)).</li>
+            <li><b>Make the assessment available to workers and their representatives</b> and communicate it to the national monitoring body (Art 10(3)).</li>
+          </ol>
+        </div>
+
+        <aside class="cta" aria-label="Toolkit offer">
+          <div>
+            <h3>Need the full calculation, not just a flag?</h3>
+            <p>The <strong>EU Pay Transparency Directive (EU) 2023/970 Toolkit</strong> is a 6-tab, macro-free Excel workbook plus a 5-page guide: scope &amp; deadline, a 54-point readiness gap check, all seven Art 9 metrics on up to 120 anonymised rows (mean / median gap, variable pay, quartiles, category gaps), the Art 10 trigger with justification and a 6-month remedy clock, and 58 verbatim Official Journal quotations.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="https://suapapa.gumroad.com/l/eu-pay-transparency-2023-970-toolkit" target="_blank" rel="noopener noreferrer">Get the $29 Toolkit →</a>
+            <a class="btn ghost" href="https://suapapa.gumroad.com/l/eu-pay-transparency-2027-free-snapshot" target="_blank" rel="noopener noreferrer">Free 2-page sample ($0+)</a>
+          </div>
+        </aside>
+
+        <p class="disclaimer"><strong>Not legal advice.</strong> This quick flag tests one category with the mean and treats your “justified difference” figure as your own assessment under Art 10(1)(b) — the Directive does not set a fixed percentage for justification. Confirm your national law and the full Art 9 metric set with qualified counsel. <strong>AI disclosure:</strong> built with AI assistance (RYUCO); all figures are computed in your browser and never transmitted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how" aria-label="How the rules work">
+    <h2>How the 2027 clock and the ≥5% trigger work</h2>
+    <p class="sub">Plain-English summary of Directive (EU) 2023/970 (OJ L 132, 17.5.2023, p. 21–44). Every rule below is tied to its article — confirm your national transposing law before you file.</p>
+    <div class="how-grid">
+      <div class="how-item">
+        <h3>1 · Who reports, and when (Art 9(2)–9(5))</h3>
+        <ul>
+          <li><strong>250 or more workers</strong> — first report by 7 June 2027, then every year (Art 9(2)).</li>
+          <li><strong>150–249 workers</strong> — first report by 7 June 2027, then every 3 years (Art 9(3)).</li>
+          <li><strong>100–149 workers</strong> — first report by 7 June 2031, then every 3 years (Art 9(4)).</li>
+          <li><strong>Fewer than 100 workers</strong> — no obligation under the Directive; Member States may still require reporting (Art 9(5)).</li>
+          <li>Reports cover the previous calendar year. National laws were due by 7 June 2026 (Art 34(1)).</li>
+        </ul>
+      </div>
+      <div class="how-item">
+        <h3>2 · The three-condition ≥5% test (Art 10(1))</h3>
+        <p>A joint pay assessment is required when all three conditions hold:</p>
+        <ul>
+          <li>(a) the pay reporting shows a <strong>difference in average pay level between female and male workers of at least 5% in any category of workers</strong>;</li>
+          <li>(b) the employer has <strong>not justified</strong> the difference on objective, gender-neutral criteria;</li>
+          <li>(c) the difference has <strong>not been remedied within six months</strong> of the date of submission of the pay reporting.</li>
+        </ul>
+      </div>
+      <div class="how-item">
+        <h3>3 · How the gap is defined (Art 3(1)(c), 3(1)(e))</h3>
+        <p>The gender pay gap is the difference in average pay levels between female and male workers, expressed as a <strong>percentage of the male average</strong>. The Directive reports both the mean and the median gap (Art 9(1)).</p>
+        <p>This quick tool tests the mean for one category: <code>(male avg − female avg) ÷ male avg × 100</code>. A negative number means women earn more on average on the inputs you entered.</p>
+      </div>
+      <div class="how-item">
+        <h3>4 · What counts as an objective, gender-neutral justification?</h3>
+        <p>Criteria such as seniority, performance, skill, responsibility or location can justify a difference — if they are applied consistently and do not indirectly discriminate. The Directive sets <strong>no fixed percentage</strong>: the “justified difference” input simply subtracts what you can genuinely justify under Art 10(1)(b). Workers’ representatives or a labour inspectorate may disagree with that assessment.</p>
+      </div>
+      <div class="how-item">
+        <h3>5 · What this free tool does not do</h3>
+        <ul>
+          <li>It is <strong>not legal advice</strong>, and it does not check national transposing laws.</li>
+          <li>It tests one category at a time with the mean — not the full Art 9 metric set (median gap, variable pay, quartiles).</li>
+          <li>It does not store, transmit or share anything you type.</li>
+          <li>It is built on the Directive text only; national thresholds, counting rules and penalties can differ.</li>
+        </ul>
+      </div>
+      <div class="how-item">
+        <h3>6 · Source</h3>
+        <p>Directive (EU) 2023/970 of the European Parliament and of the Council of 10 May 2023 — OJ L 132, 17.5.2023, p. 21–44, CELEX 32023L0970.</p>
+        <p><a href="https://eur-lex.europa.eu/eli/dir/2023/970/oj" target="_blank" rel="noopener noreferrer">Read the Directive on EUR-Lex →</a></p>
+        <p>Quotations and dates on this page were verified against the Official Journal text on 26 December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="how" aria-label="Frequently asked questions">
+    <h2>Quick answers</h2>
+    <p class="sub">Four questions EU employers ask first about the 2027 deadline and the 5% trigger.</p>
+    <div class="faq">
+      <details>
+        <summary>Does the 5% trigger apply to the whole company or per category of workers?</summary>
+        <p>Per category of workers. Art 10(1)(a) refers to “a difference in the average pay level between female and male workers of at least 5 % in any category of workers”. A company-wide gap under 5% does not cancel a trigger in one category.</p>
+      </details>
+      <details>
+        <summary>We have 120 employees — do we need to report by 7 June 2027?</summary>
+        <p>Not under the Directive: employers with 100–149 workers report first by 7 June 2031 and then every three years (Art 9(4)). Your Member State may set its own rules — check national law.</p>
+      </details>
+      <details>
+        <summary>Is the 5% difference based on basic pay or total pay?</summary>
+        <p>Art 10(1)(a) speaks of the “average pay level”, and “pay” means the ordinary basic wage or salary plus complementary or variable components (Art 3(1)(a)). Enter average total pay per worker for the category; the full Excel toolkit splits basic and variable pay for all Art 9 metrics.</p>
+      </details>
+      <details>
+        <summary>What happens if the ≥5% trigger applies?</summary>
+        <p>The employer must carry out a joint pay assessment with the workers’ representatives (Art 10(2)), make it available to workers and send it to the monitoring body (Art 10(3)), and remedy the unjustified difference — the six-month clock in Art 10(1)(c) runs from the submission of the pay reporting.</p>
+      </details>
+    </div>
+
+    <p class="disclosure"><strong>AI disclosure &amp; privacy.</strong> This free tool was drafted and built with AI assistance (RYUCO one-person studio). All calculations run locally in your browser as a single static HTML page: there are no accounts, no cookies, no analytics or trackers, and no network calls — the only thing stored locally is your light/dark preference. The only outbound links are to the EUR-Lex text of the Directive and to the optional paid Excel toolkit and free sample on Gumroad. The full toolkit’s quotations were verified character-for-character against the Official Journal text; this page is a plain-English summary and is not legal advice.</p>
+  </section>
+
+  <footer class="foot">
+    <span>RYUCO · EU Pay Transparency 2027 mini-tool · Not legal advice · Runs entirely in your browser.</span>
+    <span class="foot-links">
+      <a href="https://suapapa.gumroad.com/l/eu-pay-transparency-2023-970-toolkit" target="_blank" rel="noopener noreferrer">$29 Excel Toolkit</a>
+      <a href="https://suapapa.gumroad.com/l/eu-pay-transparency-2027-free-snapshot" target="_blank" rel="noopener noreferrer">Free 2-page sample</a>
+      <a href="https://eur-lex.europa.eu/eli/dir/2023/970/oj" target="_blank" rel="noopener noreferrer">Directive (EU) 2023/970</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+/* ===== CORE MATH START ===== */
+
+/* Directive (EU) 2023/970 — Art 9 reporting tiers (OJ L 132, 17.5.2023). */
+var EUPT_TIERS = {
+  '250+':    { label: '250 or more workers',     article: 'Art 9(2)', deadlineISO: '2027-06-07', cadence: 'Every year',                 cadenceYears: 1, refYear: 2026, art11: 'Not targeted — Art 11 covers employers with fewer than 250 workers' },
+  '150-249': { label: '150–249 workers',         article: 'Art 9(3)', deadlineISO: '2027-06-07', cadence: 'Every 3 years',              cadenceYears: 3, refYear: 2026, art11: 'Available — technical assistance and training (Art 11)' },
+  '100-149': { label: '100–149 workers',         article: 'Art 9(4)', deadlineISO: '2031-06-07', cadence: 'Every 3 years',              cadenceYears: 3, refYear: 2030, art11: 'Available — technical assistance and training (Art 11)' },
+  '<100':    { label: 'Fewer than 100 workers',  article: 'Art 9(5)', deadlineISO: null,          cadence: 'Not required by the Directive', cadenceYears: 0, refYear: null, art11: 'Available — technical assistance and training (Art 11)' }
+};
+var EUPT_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var EUPT_THRESHOLD = 5;
+
+function euptPad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function euptParseISO(iso) {
+  if (typeof iso !== 'string') { return null; }
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) { return null; }
+  var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) { return null; }
+  return { y: y, m: mo, d: d };
+}
+
+function euptUtc(iso) {
+  var p = euptParseISO(iso);
+  return p ? Date.UTC(p.y, p.m - 1, p.d) : null;
+}
+
+function euptDaysBetween(fromISO, toISO) {
+  var a = euptUtc(fromISO), b = euptUtc(toISO);
+  if (a === null || b === null) { return null; }
+  return Math.round((b - a) / 86400000);
+}
+
+function euptLongDate(iso) {
+  var p = euptParseISO(iso);
+  return p ? (p.d + ' ' + EUPT_MONTHS[p.m - 1] + ' ' + p.y) : '';
+}
+
+function euptAddYears(iso, years) {
+  var p = euptParseISO(iso);
+  if (!p) { return null; }
+  return p.y + years + '-' + euptPad2(p.m) + '-' + euptPad2(p.d);
+}
+
+function euptToNum(v) {
+  if (v === null || v === undefined) { return null; }
+  if (typeof v === 'number') { return isFinite(v) ? v : NaN; }
+  var s = String(v).replace(/,/g, '').trim();
+  if (s === '') { return null; }
+  if (!/^-?\d+(\.\d+)?$/.test(s)) { return NaN; }
+  return parseFloat(s);
+}
+
+function euptSafeToday(today) {
+  return (typeof today === 'string' && euptParseISO(today)) ? today : '2026-12-27';
+}
+
+/* ---- Tab 1: scope & reporting deadline (Art 9(2)–(5), Art 11) ---- */
+function computeScope(inp) {
+  inp = inp || {};
+  var eu = (inp.eu === null || inp.eu === undefined) ? '' : String(inp.eu).trim();
+  var band = (inp.band === null || inp.band === undefined) ? '' : String(inp.band).trim();
+  var today = euptSafeToday(inp.today);
+  var hc = euptToNum(inp.headcount);
+  var hcMissing = (hc === null) || (typeof hc === 'number' && isNaN(hc));
+  var hcNegative = (typeof hc === 'number' && isFinite(hc) && hc < 0);
+
+  var out = {
+    status: 'HOLD', tone: 'hold', holdReason: '',
+    eu: eu, today: today, headcount: (typeof hc === 'number' && isFinite(hc)) ? hc : null,
+    tierKey: '', tierDisplay: 'HOLD', article: '—',
+    deadlineISO: null, deadlineText: 'HOLD', deadlineNote: 'scope not determined',
+    cadence: '—', secondReportISO: null, secondReportText: '—', referenceYear: null,
+    daysLeft: null, statusText: 'HOLD', statusNote: '—',
+    obligation: '', art10: '', art11: '', message: ''
+  };
+
+  function hold(reason, obligation, message) {
+    out.status = 'HOLD'; out.tone = 'hold'; out.holdReason = reason;
+    out.tierDisplay = 'HOLD'; out.article = '—';
+    out.deadlineISO = null; out.deadlineText = 'HOLD'; out.deadlineNote = 'scope not determined';
+    out.cadence = '—'; out.secondReportISO = null; out.secondReportText = '—'; out.referenceYear = null;
+    out.daysLeft = null; out.statusText = 'HOLD'; out.statusNote = 'scope not determined';
+    out.obligation = obligation; out.art10 = 'HOLD — scope not determined'; out.art11 = 'HOLD — scope not determined';
+    out.message = message;
+    return out;
+  }
+
+  if (eu === 'No') {
+    out.status = 'OUT_OF_SCOPE'; out.tone = 'out';
+    out.tierKey = ''; out.tierDisplay = 'No EU/EEA workers'; out.article = 'Art 2(1)';
+    out.deadlineISO = null; out.deadlineText = 'Out of scope'; out.deadlineNote = 'Art 2(1) · no EU/EEA workers';
+    out.cadence = '—'; out.secondReportISO = null; out.secondReportText = '—'; out.referenceYear = null;
+    out.daysLeft = null; out.statusText = 'Out of scope'; out.statusNote = 'Art 2(1)';
+    out.obligation = 'OUT OF SCOPE — no EU/EEA workers (Art 2(1))';
+    out.art10 = 'Out of scope'; out.art11 = 'Out of scope';
+    out.message = 'No EU/EEA workers: the Directive does not apply to this employer (Art 2(1)). If you employ workers in the EU/EEA through another entity, check that entity separately.';
+    return out;
+  }
+  if (eu !== 'Yes') {
+    return hold(
+      'confirm EU/EEA presence (Yes / No / Unknown)',
+      'HOLD — confirm EU/EEA presence (Yes / No / Unknown)',
+      'HOLD — EU/EEA presence is not confirmed. A blank or “Unknown” answer is never treated as “not required”.'
+    );
+  }
+
+  var tierKey = '';
+  if (Object.prototype.hasOwnProperty.call(EUPT_TIERS, band)) {
+    tierKey = band;
+  } else if (hcMissing) {
+    return hold(
+      'enter a headcount or choose a band',
+      'HOLD — enter a headcount or choose a band',
+      'HOLD — enter the number of workers (or choose a headcount band). A blank answer is never treated as “not required”.'
+    );
+  } else if (hcNegative) {
+    return hold(
+      'headcount cannot be negative',
+      'HOLD — headcount cannot be negative',
+      'HOLD — a headcount cannot be negative. Enter the number of workers (or choose a headcount band).'
+    );
+  } else {
+    tierKey = hc >= 250 ? '250+' : (hc >= 150 ? '150-249' : (hc >= 100 ? '100-149' : '<100'));
+  }
+
+  var t = EUPT_TIERS[tierKey];
+  out.tierKey = tierKey;
+  out.tierDisplay = t.label;
+  out.article = t.article;
+  out.art11 = t.art11;
+
+  if (tierKey === '<100') {
+    out.status = 'NOT_IN_COHORT'; out.tone = 'ok';
+    out.deadlineISO = null; out.deadlineText = 'Not in mandatory cohort'; out.deadlineNote = 'Art 9(5) · fewer than 100 workers';
+    out.cadence = t.cadence; out.secondReportISO = null; out.secondReportText = 'Not required'; out.referenceYear = null;
+    out.daysLeft = null; out.statusText = 'Not required'; out.statusNote = 'Art 9(5)';
+    out.obligation = 'NOT REQUIRED by the Directive (Art 9(5)) — Member State may require reporting';
+    out.art10 = 'Not subject to Art 9 reporting under the Directive';
+    out.message = 'Fewer than 100 workers: no reporting obligation under the Directive itself (Art 9(5)). National law may still require pay reporting — check your Member State.';
+    return out;
+  }
+
+  out.status = 'IN_SCOPE'; out.tone = 'in';
+  out.deadlineISO = t.deadlineISO;
+  out.deadlineText = euptLongDate(t.deadlineISO);
+  out.deadlineNote = t.article + ' · first report';
+  out.cadence = t.cadence;
+  out.referenceYear = t.refYear;
+  out.secondReportISO = euptAddYears(t.deadlineISO, t.cadenceYears);
+  out.secondReportText = euptLongDate(out.secondReportISO);
+  var days = euptDaysBetween(today, t.deadlineISO);
+  out.daysLeft = days;
+  if (days > 0) {
+    out.statusText = 'Due in ' + days + ' days';
+    out.statusNote = 'from ' + euptLongDate(today);
+  } else if (days === 0) {
+    out.statusText = 'Due today';
+    out.statusNote = euptLongDate(today);
+  } else {
+    out.statusText = 'OVERDUE by ' + (-days) + ' days';
+    out.statusNote = 'deadline was ' + euptLongDate(t.deadlineISO);
+  }
+  out.obligation = 'REQUIRED — ' + t.article + ' pay reporting';
+  out.art10 = 'Exposure — a ≥5% gap in average pay in any category triggers a joint pay assessment (Art 10(1)); remedy within 6 months of submitting the report';
+  return out;
+}
+
+/* ---- Tab 2: quick ≥5% gender pay gap flag (Art 10(1), Art 3(1)(c)) ---- */
+function computeGap(inp) {
+  inp = inp || {};
+  var male = euptToNum(inp.malePay);
+  var female = euptToNum(inp.femalePay);
+  var explRaw = euptToNum(inp.explainedPct);
+  var EPS = 1e-9;
+
+  var out = {
+    valid: false, status: 'HOLD', tone: 'hold', holdReason: '',
+    malePay: (typeof male === 'number' && isFinite(male)) ? male : null,
+    femalePay: (typeof female === 'number' && isFinite(female)) ? female : null,
+    diff: null, rawGapPct: null, absRawPct: null, explainedPct: null, unexplainedPct: null,
+    direction: '', triggered: false, below: false, justified: false,
+    thresholdPct: EUPT_THRESHOLD, scale: 10, barPct: 0, markPct: 50,
+    badge: '', badgeNote: ''
+  };
+
+  var reason = '';
+  if (male === null) { reason = 'enter average pay for men'; }
+  else if (isNaN(male)) { reason = 'average pay for men must be a number'; }
+  else if (male <= 0) { reason = 'average pay for men must be greater than zero'; }
+  else if (female === null) { reason = 'enter average pay for women'; }
+  else if (isNaN(female)) { reason = 'average pay for women must be a number'; }
+  else if (female <= 0) { reason = 'average pay for women must be greater than zero'; }
+  else if (explRaw !== null && (isNaN(explRaw) || explRaw < 0 || explRaw > 100)) { reason = 'justified difference must be between 0 and 100 (%)'; }
+
+  if (reason) {
+    out.holdReason = reason;
+    out.badge = 'HOLD — enter average pay to test the 5% flag';
+    out.badgeNote = 'HOLD — ' + reason + '. Blank or invalid inputs are never treated as “below 5%”.';
+    return out;
+  }
+
+  var explained = (explRaw === null) ? 0 : explRaw;
+  var diff = male - female;
+  var rawGap = diff / male * 100;
+  var absRaw = Math.abs(rawGap);
+  var unexplained = absRaw - explained;
+  if (unexplained < 0) { unexplained = 0; }
+
+  out.valid = true;
+  out.diff = diff;
+  out.rawGapPct = rawGap;
+  out.absRawPct = absRaw;
+  out.explainedPct = explained;
+  out.unexplainedPct = unexplained;
+  out.direction = rawGap > EPS ? 'men_higher' : (rawGap < -EPS ? 'women_higher' : 'equal');
+
+  out.scale = Math.max(10, Math.ceil((unexplained - EPS) / 5) * 5);
+  out.barPct = Math.min(100, unexplained / out.scale * 100);
+  out.markPct = EUPT_THRESHOLD / out.scale * 100;
+
+  if (absRaw + EPS < EUPT_THRESHOLD) {
+    out.status = 'BELOW'; out.tone = 'ok'; out.below = true;
+    out.badge = 'Below 5% — no joint pay assessment trigger';
+    out.badgeNote = 'The difference between average pay for men and women in this category is under the 5% threshold in Art 10(1)(a). Keep monitoring — the test applies to every category of workers.';
+  } else if (unexplained + EPS >= EUPT_THRESHOLD) {
+    out.status = 'TRIGGERED'; out.tone = 'trigger'; out.triggered = true;
+    out.badge = '≥5% Joint Pay Assessment Triggered';
+    out.badgeNote = 'A difference of at least 5% in average pay in this category is not justified on objective, gender-neutral criteria. Art 10(1) requires a joint pay assessment with the workers’ representatives — and the unjustified gap must be remedied within six months of submitting the pay report (Art 10(1)(c)).';
+  } else {
+    out.status = 'JUSTIFIED'; out.tone = 'justified'; out.justified = true;
+    out.badge = '≥5% difference — justified, no trigger';
+    out.badgeNote = 'After the justified difference you entered, the unexplained remainder is below 5%. Keep the objective, gender-neutral justification documented and be ready to show it to the workers’ representatives.';
+  }
+  return out;
+}
+/* ===== CORE MATH END ===== */
+
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var SYMBOLS = { EUR: '€', USD: '$', GBP: '£', CHF: 'CHF ', SEK: 'kr ', PLN: 'zł ', DKK: 'kr ', NOK: 'kr ', CZK: 'Kč ' };
+  var SCOPE_DEFAULTS = { scEu: 'Yes', scHeadcount: '200', scBand: 'auto' };
+  var GAP_DEFAULTS = { cdCategory: 'Example — Engineering', cdMale: '60000', cdFemale: '51000', cdExplained: '0', cdCurrency: 'EUR' };
+  var KEY_DATES = [
+    { id: 'kd2026', iso: '2026-06-07' },
+    { id: 'kd2027', iso: '2027-06-07' },
+    { id: 'kd2031', iso: '2031-06-07' },
+    { id: 'kd2033', iso: '2033-06-07' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function setText(id, s) { var el = $(id); if (el) { el.textContent = s; } }
+
+  function todayLocalISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + euptPad2(d.getMonth() + 1) + '-' + euptPad2(d.getDate());
+  }
+
+  function curCode() {
+    var el = $('cdCurrency');
+    var c = el ? String(el.value).toUpperCase() : 'EUR';
+    return Object.prototype.hasOwnProperty.call(SYMBOLS, c) ? c : 'EUR';
+  }
+
+  function fmtInt(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString();
+    var out = '';
+    var c = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) { out = ',' + out; }
+    }
+    return (neg ? '−' : '') + out;
+  }
+
+  function money(v) { return SYMBOLS[curCode()] + fmtInt(v); }
+  function pct2(v) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%'; }
+
+  function renderKeyDates() {
+    var today = todayLocalISO();
+    for (var i = 0; i < KEY_DATES.length; i++) {
+      var d = euptDaysBetween(today, KEY_DATES[i].iso);
+      var txt = d === null ? '—' : (d > 0 ? ('In ' + fmtInt(d) + ' days') : (d === 0 ? 'Today' : 'Passed'));
+      setText(KEY_DATES[i].id, txt);
+    }
+  }
+
+  function renderScope() {
+    var r = computeScope({
+      eu: $('scEu') ? $('scEu').value : '',
+      headcount: $('scHeadcount') ? $('scHeadcount').value : '',
+      band: $('scBand') ? $('scBand').value : 'auto',
+      today: todayLocalISO()
+    });
+
+    setText('outDeadline', r.deadlineText);
+    setText('outDeadlineNote', r.deadlineNote);
+    setText('outTier', r.tierDisplay);
+    setText('outTierNote', r.tierKey ? 'headcount band' : 'scope not determined');
+    setText('outNextReport', r.secondReportText);
+    setText('outNextReportNote', r.status === 'IN_SCOPE' ? ('then ' + r.cadence.toLowerCase()) : (r.status === 'NOT_IN_COHORT' ? 'not required by the Directive' : 'scope not determined'));
+    setText('outStatus', r.statusText);
+    setText('outStatusNote', r.statusNote);
+
+    setText('outObligation', r.obligation);
+    setText('outReferenceYear', r.referenceYear === null ? '—' : String(r.referenceYear));
+    setText('outCadence', r.cadence);
+    setText('outArt10', r.art10);
+    setText('outArt11', r.art11);
+
+    var kpi = $('deadlineKpi');
+    if (kpi) { kpi.setAttribute('data-tone', r.tone); }
+    var notice = $('scNotice');
+    if (notice) {
+      notice.textContent = r.message;
+      notice.className = r.message ? 'notice show' : 'notice';
+    }
+    renderKeyDates();
+  }
+
+  function renderGap() {
+    var catEl = $('cdCategory');
+    var cat = catEl ? String(catEl.value).replace(/\s+/g, ' ').trim() : '';
+    var g = computeGap({
+      malePay: $('cdMale') ? $('cdMale').value : '',
+      femalePay: $('cdFemale') ? $('cdFemale').value : '',
+      explainedPct: $('cdExplained') ? $('cdExplained').value : ''
+    });
+
+    setText('outCategory', cat || 'Unnamed category');
+
+    setText('outUnexplained', g.valid ? (g.unexplainedPct.toFixed(2) + '%') : '—');
+    setText('outUnexplainedNote', g.valid ? (g.unexplainedPct === 0 ? 'fully explained' : 'of male average pay') : 'enter pay figures');
+
+    setText('outRawGap', g.valid ? pct2(g.absRawPct) : '—');
+    setText('outRawGapNote', g.valid ? (money(g.malePay) + ' men vs ' + money(g.femalePay) + ' women') : 'average total pay per worker');
+
+    setText('outExplained', g.valid ? (g.explainedPct.toFixed(2) + '%') : '—');
+    setText('outExplainedNote', g.valid ? 'justified on objective criteria' : 'optional input');
+
+    var st = 'HOLD';
+    if (g.valid) {
+      st = g.status === 'TRIGGERED' ? 'TRIGGERED' : (g.status === 'BELOW' ? 'BELOW 5%' : (g.status === 'JUSTIFIED' ? 'JUSTIFIED' : 'HOLD'));
+    }
+    setText('outGapStatus', st);
+    setText('outGapStatusNote', 'Art 10(1) threshold: 5.00%');
+
+    var gapKpi = $('gapKpi');
+    if (gapKpi) { gapKpi.setAttribute('data-tone', g.tone); }
+    var badge = $('gapBadge');
+    if (badge) { badge.className = 'verdict ' + g.tone; }
+    setText('outVerdict', g.badge);
+    setText('outVerdictNote', g.badgeNote);
+
+    var meter = $('gapMeter');
+    if (meter) { meter.className = 'meter ' + g.tone; }
+    var fill = $('meterFill');
+    if (fill) { fill.style.width = g.barPct.toFixed(2) + '%'; }
+    var mark = $('meterMark');
+    if (mark) { mark.style.left = g.markPct.toFixed(2) + '%'; }
+    setText('meterMax', g.scale + '%');
+    if (meter) {
+      meter.setAttribute('aria-label', g.valid
+        ? ('Unexplained pay gap ' + g.unexplainedPct.toFixed(2) + '% against a 5% threshold; raw gap ' + g.absRawPct.toFixed(2) + '%')
+        : 'No valid pay figures entered');
+    }
+
+    setText('outFormula', g.valid
+      ? ('(' + money(g.malePay) + ' − ' + money(g.femalePay) + ') ÷ ' + money(g.malePay) + ' × 100 = ' + pct2(g.rawGapPct) + ' raw → minus ' + g.explainedPct.toFixed(2) + '% justified → ' + g.unexplainedPct.toFixed(2) + '% unexplained')
+      : 'Enter average total pay for men and women to see the formula.');
+
+    var steps = $('stepsBox');
+    if (steps) { steps.className = 'block steps' + (g.triggered ? ' show' : ''); }
+
+    var notice = $('cdNotice');
+    if (notice) {
+      var msg = g.valid ? '' : ('HOLD — ' + g.holdReason + '.');
+      notice.textContent = msg;
+      notice.className = msg ? 'notice show' : 'notice';
+    }
+  }
+
+  function renderAll() {
+    renderScope();
+    renderGap();
+  }
+
+  /* ---------- theme ---------- */
+  var themeToggle = $('themeToggle');
+  var themeLabel = $('themeLabel');
+  function updateThemeLabel() {
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if (themeLabel) { themeLabel.textContent = isDark ? 'Light' : 'Dark'; }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (isDark ? 'light' : 'dark') + ' theme');
+      if (themeToggle.firstChild) { themeToggle.firstChild.nodeValue = isDark ? '☀ ' : '☾ '; }
+    }
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('eupt-theme', next); } catch (e) { /* storage blocked */ }
+      updateThemeLabel();
+    });
+  }
+  updateThemeLabel();
+
+  /* ---------- tabs ---------- */
+  var tabBtns = [$('tabBtn1'), $('tabBtn2')];
+  var panels = [$('panel1'), $('panel2')];
+  function selectTab(idx) {
+    for (var i = 0; i < tabBtns.length; i++) {
+      if (!tabBtns[i]) { continue; }
+      var on = i === idx;
+      tabBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabBtns[i].setAttribute('tabindex', on ? '0' : '-1');
+      tabBtns[i].classList.toggle('active', on);
+      if (panels[i]) { panels[i].hidden = !on; }
+    }
+  }
+  for (var t = 0; t < tabBtns.length; t++) {
+    (function (idx) {
+      var btn = tabBtns[idx];
+      if (!btn) { return; }
+      btn.addEventListener('click', function () { selectTab(idx); });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          var next = (idx + (ev.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length;
+          selectTab(next);
+          if (tabBtns[next] && tabBtns[next].focus) { tabBtns[next].focus(); }
+        }
+      });
+    })(t);
+  }
+
+  /* ---------- defaults / reset ---------- */
+  function applyDefaults(map) {
+    for (var k in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) { continue; }
+      var el = $(k);
+      if (el) { el.value = map[k]; }
+    }
+  }
+  var scReset = $('scReset');
+  if (scReset) {
+    scReset.addEventListener('click', function () { applyDefaults(SCOPE_DEFAULTS); renderAll(); });
+  }
+  var cdReset = $('cdReset');
+  if (cdReset) {
+    cdReset.addEventListener('click', function () { applyDefaults(GAP_DEFAULTS); renderAll(); });
+  }
+
+  /* ---------- live updates ---------- */
+  var scForm = $('scForm');
+  if (scForm) {
+    scForm.addEventListener('input', renderAll);
+    scForm.addEventListener('change', renderAll);
+  }
+  var cdForm = $('cdForm');
+  if (cdForm) {
+    cdForm.addEventListener('input', renderAll);
+    cdForm.addEventListener('change', renderAll);
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
